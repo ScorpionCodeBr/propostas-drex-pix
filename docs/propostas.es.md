@@ -42,7 +42,7 @@ Cinco principios atraviesan todas las propuestas:
 
 ## 2. Fin del papel: títulos de crédito exclusivamente electrónicos
 
-**El problema.** Cheques físicos, duplicados en papel y pagarés físicos concentran fraudes clásicas: falsificación, emisión sin fondos, robo de talonarios y emisión desenfrenada sin registro. Grandes crisis empresariales recientes evidenciaron otro lado del mismo problema: empresas capaces de emitir volúmenes de títulos y obligaciones muy por encima de su capacidad real, en un ambiente de baja visibilidad para acreedores y reguladores. El papel es, al mismo tiempo, frágil contra el fraude y opaco contra el abuso.
+**El problema.** Cheques físicos, duplicatas (títulos cambiarios) en papel y pagarés físicos concentran fraudes clásicas: falsificación, emisión sin fondos, robo de talonarios y emisión desenfrenada sin registro. Grandes crisis empresariales recientes evidenciaron otro lado del mismo problema: empresas capaces de emitir volúmenes de títulos y obligaciones muy por encima de su capacidad real, en un ambiente de baja visibilidad para acreedores y reguladores. El papel es, al mismo tiempo, frágil contra el fraude y opaco contra el abuso.
 
 **La propuesta.** Cheques, duplicados, pagarés y demás títulos de crédito pasan a existir **exclusivamente en forma electrónica**, con: (i) emisión y circulación registradas en una registradora autorizada o en un registro central supervisado; (ii) autenticación fuerte del emisor y mecanismos de validación instantánea (incluido código QR); (iii) en el caso del cheque electrónico, garantía de liquidación diseñada de modo a eliminar la emisión sin provisión — por bloqueo previo de fondos o por garantía de la institución, conforme al modelo adoptado; y (iv) **límites prudenciales de emisión** vinculados a la capacidad financiera demostrable del emisor, análogos a los límites ya aplicados al crédito bancario.
 
@@ -81,7 +81,7 @@ Cinco principios atraviesan todas las propuestas:
 
 **Fases.** Bloqueo unificado primero (medida de seguridad pura, de bajo riesgo sistémico); panel de consulta a continuación; enrutamiento multicuentas por último, tras pruebas de responsabilidad y de experiencia del usuario.
 
-## 5. Cuenta digital individual: consumo individual, transparente y sin filas
+## 5. Comanda digital: consumo individual, transparente y sin filas
 
 **El problema.** Bares, restaurantes, discotecas y salas de espectáculos que operan con cuentas físicas generan un repertorio conocido de conflictos: anotaciones erradas, pérdida de la cuenta con cobro de multa, cuentas colectivas impuestas a las mesas y largas filas de salida para comprobación y pago.
 
