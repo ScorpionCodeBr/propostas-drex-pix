@@ -1,0 +1,58 @@
+name: Site Integrity Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify HTML pages and internal relative links
+        run: |
+          python3 - <<'PY'
+          import html.parser, pathlib, sys
+
+          root = pathlib.Path(".")
+          html_files = sorted(root.rglob("*.html"))
+          assert html_files, "No HTML files found"
+
+          class LinkExtractor(html.parser.HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links = []
+              def handle_starttag(self, tag, attrs):
+                  for k, v in attrs:
+                      if k in ("href", "src") and v:
+                          self.links.append(v)
+
+          broken = []
+          for hf in html_files:
+              parser = LinkExtractor()
+              parser.feed(hf.read_text(encoding="utf-8"))
+              for link in parser.links:
+                  if link.startswith(("http://", "https://", "mailto:", "#", "javascript:", "data:")):
+                      continue
+                  clean = link.split("#", 1)[0].split("?", 1)[0]
+                  if not clean:
+                      continue
+                  target = (hf.parent / clean).resolve()
+                  if not target.exists():
+                      broken.append((str(hf), link))
+
+          if broken:
+              for src, lnk in broken:
+                  print(f"BROKEN LINK in {src}: {lnk}", file=sys.stderr)
+              sys.exit(1)
+          print(f"Verified {len(html_files)} HTML files with 0 broken internal links.")
+          PY
